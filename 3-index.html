@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen 3 Interactivo</title>
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --primary-color: #007bff; /* Blue for buttons */
+            --secondary-color: #6c757d; /* Gray for reset button */
+            --success-color: #28a745; /* Green for correct answers */
+            --danger-color: #dc3545; /* Red for incorrect answers */
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+            --border-color: #dee2e6;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- Main Container --- */
+        .quiz-container {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            color: var(--dark-text);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.4em;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+        }
+        
+        .reading-text {
+            background-color: #eef5ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-style: italic;
+            line-height: 1.6;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        /* --- Questions --- */
+        .question-block {
+            margin-bottom: 25px;
+        }
+
+        .question-block > p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        .options label {
+            display: block;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .options label:hover {
+            background-color: #f0f6ff;
+            border-color: var(--primary-color);
+        }
+        
+        .options input[type="radio"] {
+            display: none;
+        }
+        
+        /* 
+        ================================================================
+        == NUEVA REGLA AÑADIDA PARA LA CONFIRMACIÓN VISUAL DE LA SELECCIÓN ==
+        ================================================================
+        Esto hace que la opción seleccionada cambie de color al instante.
+        */
+        .options label:has(input[type="radio"]:checked) {
+            background-color: #e0eaff; /* Un azul claro para el fondo */
+            border-color: var(--primary-color); /* Borde azul para destacar */
+        }
+        .options label:has(input[type="radio"]:checked) span {
+            font-weight: bold;
+        }
+        /* --- Fin de la nueva regla --- */
+
+
+        /* --- Feedback Styles AFTER checking --- */
+        label.correct {
+            border-color: var(--success-color) !important;
+            background-color: #e9f7ef !important;
+        }
+        label.correct span {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        label.incorrect {
+            border-color: var(--danger-color) !important;
+            background-color: #fceeed !important;
+        }
+        label.incorrect span {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        /* --- Buttons and Results --- */
+        .controls-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+            min-width: 200px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+            transform: scale(1.03);
+        }
+
+        #submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #reset-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        #results {
+            text-align: center;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+            background-color: #eef5ff;
+            border: 1px solid var(--primary-color);
+        }
+
+        /* --- Responsive Design for mobile --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .quiz-container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            button {
+                width: 100%;
+                padding: 15px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Examen 3</h1>
+
+        <form id="quiz-form">
+            <!-- Dynamically injected questions will go here -->
+        </form>
+
+        <div id="results" class="hidden"></div>
+
+        <div class="controls-container">
+            <button id="submit-btn" onclick="checkAnswers()">Corregir Examen</button>
+            <button id="reset-btn" class="hidden" onclick="resetExam()">Reiniciar Examen</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                section: "VOCABULARY B1-",
+                questions: [
+                    { q: "I'm feeling dizzy, one of my ears hurt. I have a terrible______________.", o: ["Headache", "Toothache", "Earache", "Stomachache"], a: "c" },
+                    { q: "I loved the party; the show was amazing and the _____________ at the end lit up the sky.", o: ["Food", "Firework", "Music", "Colors"], a: "b" },
+                    { q: "My friend and I started a new healthy routine; we are eating more vegetables and three times a week we go to the _____________.", o: ["Movie theater", "Mall", "Restaurant", "Gym"], a: "d" },
+                    { q: "My mom likes to do the ________________. She really likes cooking, washing the dishes and cleaning the house.", o: ["Housework", "Washing up", "Ironing", "Mopping"], a: "a" },
+                    { q: "My brother dislikes ________________. He does not want to learn French or English, but I love them!", o: ["Movies", "Music", "Languages", "Learn"], a: "c" },
+                    { q: "In my ____________ time I like to go to the movies, watch TV and sleep.", o: ["Busy", "Bedtime", "After time", "Leisure"], a: "d" },
+                    { q: "My friend showed me some amazing pictures of _____________ when he visited Australia. Those animals can jump very high.", o: ["Kangaroo", "Dogs", "Cats", "Dolphins"], a: "a" },
+                    { q: "In Mexico, there are many ____________. We like to celebrate every holiday.", o: ["Traditions", "Festivals", "Holidays", "Competitions"], a: "b" },
+                    { q: "The teacher is going to evaluate your _________ to spell words correctly.", o: ["Ability", "Able", "Known", "Availability"], a: "a" },
+                    { q: "My friend has lived __________ for years.", o: ["Out", "Abroad", "Gone", "Austria"], a: "b" },
+                    { q: "It was hard to remind herself she'd done ______________ nothing to earn it in this life.", o: ["All", "Everything", "Absolutely", "Kindly"], a: "c" },
+                    { q: "She’s _______________ read that book.", o: ["Already", "For", "Likely", "About"], a: "a" },
+                    { q: "She told me she had a _________________________ for her savings.", o: ["Bank account", "ATM", "Check book", "Cashier"], a: "a" },
+                    { q: "Cocoa beans have a ________ flavor.", o: ["Bitter", "Bit", "Nicer", "Mushy"], a: "a" },
+                    { q: "There’s always a great ___________ in Mexico these days.", o: ["Celebrate", "Celebration", "Celebrating", "Partying"], a: "b" },
+                    { q: "I regret not having gone to see my grandmother before her __________.", o: ["Death", "Died", "Die", "Dying"], a: "a" },
+                    { q: "He was studying _______________ when I was him at the library.", o: ["economy", "economics", "economical", "economist"], a: "b" },
+                    { q: "What should we pack? Have you checked the weather __________?", o: ["percentage", "forecast", "fortune", "statistics"], a: "b" },
+                    { q: "I would be ________ to hear from anyone who may be able to help.", o: ["grateful", "happier", "mad", "kind"], a: "a" },
+                    { q: "I'm sorry to ___________ but you're needed on the phone.", o: ["interrupt", "call", "ask", "speak"], a: "a" },
+                    { q: "He spoke _________ to them.", o: ["good", "kindly", "soft", "sweet"], a: "b" }
+                ]
+            },
+            {
+                section: "VOCABULARY B1 (Phrasal Verbs / Collocations)",
+                questions: [
+                    { q: "Do you ________ a society in school? No, I don’t", o: ["belong to", "hang on", "eat out", "deal"], a: "a" },
+                    { q: "They decided to _________ the partnership.", o: ["break up", "fill up", "go back", "break some"], a: "a" },
+                    { q: "We'll _________ with you after the movie.", o: ["catch up", "deal at", "catch", "belong"], a: "a" },
+                    { q: "When you _________ at an airport, you arrive and show your ticket before going on a flight.", o: ["check in", "catch", "fill in", "laugh"], a: "a" },
+                    { q: "The council has failed to ________ with the problem of homelessness in the city.", o: ["deal", "solve", "face", "do up"], a: "a" },
+                    { q: "It's fun _______ sometimes, instead of cooking at home.", o: ["eating", "eating out", "drop", "fill in"], a: "b" },
+                    { q: "People must ________ their questionnaires conscientiously and honestly.", o: ["fit", "fill up", "disagree", "repeat it"], a: "b" },
+                    { q: "He decided to _______ everything he possessed and become a monk.", o: ["done out", "fill up", "give away", "go away"], a: "c" },
+                    { q: "We've decided not to _______ after all. We aren’t on vacations yet.", o: ["give away", "go away", "do away", "check"], a: "b" },
+                    { q: "________ a minute; I'm just coming.", o: ["Hang on", "Hold off", "Take out", "Drop"], a: "a" },
+                    { q: "You never ________ my jokes!", o: ["laugh at", "smile on", "come in", "give down"], a: "a" },
+                    { q: "The workers _________ threats, intimidation and harassment from employers.", o: ["complain of", "check out", "end up", "fall down"], a: "a" },
+                    { q: "We're going into town - do you want to _________?", o: ["come along", "call for", "break in", "fall over"], a: "a" },
+                    { q: "We want to ________ barriers between doctors and patients.", o: ["break down", "consist of", "hang about", "go out"], a: "a" },
+                    { q: "What time do you _____ duty?", o: ["go off", "drop in", "keep in", "hang out"], a: "a" },
+                    { q: "I am aching to _______ the game", o: ["join in", "hurry up", "keep in", "look around"], a: "a" },
+                    { q: "We've bought the house, but we can't _____ until next month.", o: ["move in", "move out", "pass on", "put back"], a: "a" },
+                    { q: "I am sure that he will _______ every cent he owes you.", o: ["pay back", "cash", "set off", "sing up"], a: "a" },
+                    { q: "He needs to win this game to _______ the match.", o: ["stay in", "switch on", "stay behind", "take out"], a: "a" },
+                    { q: "It was good to _____him again.", o: ["hear from", "pass on", "look out", "hold on"], a: "a" }
+                ]
+            },
+            {
+                section: "VOCABULARY B1+",
+                questions: [
+                    { q: "Are you sure you __________________ that cellphone? It looks expensive", o: ["can afford", "should fix", "are have", "be done"], a: "a" },
+                    { q: "The two countries went to war with ____________ over oil prices.", o: ["at first", "one another", "then", "each"], a: "b" },
+                    { q: "____________ I thought he was kidding, but then I realized it was something serious.", o: ["At first", "Can afford", "Each", "One another"], a: "a" },
+                    { q: "Lionel Messi is one of ______________ soccer players in Spain.", o: ["the better", "each", "at first", "the best"], a: "d" },
+                    { q: "I admit I hit him, but it was____________.", o: ["by accident", "by choose", "shoes", "by unluckily"], a: "a" },
+                    { q: "No matter how difficult things are, you should always ______________________.", o: ["give in", "do your best", "make a do", "writing"], a: "b" },
+                    { q: "If you want to get a better job you need to ______________ to get it", o: ["effort", "help yourself", "give in", "opportunity"], a: "a" },
+                    { q: "I don’t know what to do this afternoon. ______________ going to the movies?", o: ["If", "When", "How about", "Don’t"], a: "c" },
+                    { q: "I didn’t pass the exam. __________________ I had studied more!", o: ["If only", "Can", "Are", "Over"], a: "a" },
+                    { q: "Can you ______ a secret?", o: ["away", "keep", "don’t", "something"], a: "b" },
+                    { q: "Do you like seafood? __________ I never eat seafood.", o: ["Yes, at all", "Not at all", "Sometimes", "Sure"], a: "b" },
+                    { q: "Would you like so drink some ___________?", o: ["rice", "salad", "bread", "wine"], a: "d" },
+                    { q: "I’ve been planning this _________________.", o: ["year", "since", "for years", "four"], a: "c" },
+                    { q: "Just give me a minute, I’ll talk to you ____________I get there.", o: ["by accident", "as soon as", "pay attention", "above all"], a: "b" },
+                    { q: "______________ when you drive. Don’t use your cellphone!", o: ["Pay attention", "In case of", "The cold", "Can"], a: "a" },
+                    { q: "I think you work too much. You really need to _________________ to relax.", o: ["the first", "drag and drop", "due to", "find the time"], a: "d" },
+                    { q: "If you don’t go to the doctor that cough could _________________.", o: ["get up", "I guess", "Be friendly with", "get worse"], a: "d" },
+                    { q: "Please ________________________ the doctor is coming.", o: ["after", "tall", "wait a minute", "expensive"], a: "c" },
+                    { q: "When I was in high school I _______________ go out with my friends.", o: ["used to", "has", "is", "up to"], a: "a" },
+                    { q: "I’m very tired, I think I’ll ______________________.", o: ["three", "go to sleep", "at least", "feel like"], a: "b" }
+                ]
+            },
+            {
+                section: "COMPARATIVE ADJECTIVES",
+                questions: [
+                    { q: "Snakes are ___________ than snails.", o: ["fast", "faster", "fastest", "more fast"], a: "b" },
+                    { q: "London is ___________ than Madrid.", o: ["big", "bigger", "biggest", "more big"], a: "b" },
+                    { q: "My literature book is _____________ than my English book.", o: ["difficult", "difficulter", "the most difficult", "more difficult"], a: "d" },
+                    { q: "Lord of the rings is ___________ than Mission Impossible.", o: ["Interesting", "more interesting", "the most interesting"], a: "b" }
+                ]
+            },
+            {
+                section: "FORM: WITH “TOO” + “TO” – INFINITIVE",
+                questions: [
+                    { q: "He’s _______ to move.", o: ["to scared", "too scared"], a: "b" },
+                    { q: "He’s too sick __________.", o: ["to leave the hospital", "too leave the hospital"], a: "a" },
+                    { q: "The ice is _________ to walk on it.", o: ["to thin", "too thin"], a: "b" },
+                    { q: "He is too busy ____________ a break at work.", o: ["to take", "too take"], a: "a" }
+                ]
+            },
+            {
+                section: "SUPERLATIVES",
+                questions: [
+                    { q: "Anne is __________ in the group.", o: ["the young", "the youngest", "young", "younger"], a: "b" },
+                    { q: "James is __________ in the group.", o: ["the tall", "the tallest", "tall", "taller"], a: "b" },
+                    { q: "Carol is ___________ in the group.", o: ["the heavy", "the heaviest", "heavy", "heavier"], a: "b" },
+                    { q: "Debbie is __________ in the group.", o: ["the rich", "the richest", "rich", "richer"], a: "b" }
+                ]
+            },
+            {
+                section: "INTERROGATIVES: WHICH AND WHOSE",
+                questions: [
+                    { q: "The man ___________ house we stayed in is my uncle.", o: ["who", "whose", "which"], a: "b" },
+                    { q: "At first, I couldn’t tell ____________ he was, but then I recognize them.", o: ["who", "whose", "which"], a: "a" },
+                    { q: "The man __________ sold me my car is my neighbor.", o: ["who", "whose", "which"], a: "a" },
+                    { q: "_________ turn is it to wash the dishes?", o: ["who", "whose", "which"], a: "b" },
+                    { q: "I can’t decide _____________ the best candidate is.", o: ["who", "whose", "which"], a: "c" }
+                ]
+            },
+            {
+                section: "CLAUSES. DEFINING, OBJECT, WITH “WHO/THAT”",
+                questions: [
+                    { q: "I met a woman ___________ can speak six languages.", o: ["who", "that"], a: "a" },
+                    { q: "What’s the name of the man _________ lives next door?", o: ["who", "that"], a: "a" },
+                    { q: "What’s the name of the river _________ goes through the town?", o: ["who", "that"], a: "b" },
+                    { q: "Everybody ________ went to the party enjoyed it very much.", o: ["who", "that"], a: "a" },
+                    { q: "A coffeemaker is a machine ________ makes coffee.", o: ["who", "that"], a: "b" }
+                ]
+            },
+            {
+                section: "QUANTIFIERS",
+                questions: [
+                    { q: "Can I have ___________ butter please?", o: ["a few", "some", "many"], a: "b" },
+                    { q: "He has ____________ money. He owns two large apartments.", o: ["a lot of", "many", "some"], a: "a" },
+                    { q: "Do you want sugar in your tea? “Just ___________ please.”", o: ["much", "a little", "a few"], a: "b" },
+                    { q: "I have __________ DVDs.", o: ["a lot of", "much", "a little"], a: "a" },
+                    { q: "Do you want _________ cosmetics from Avon?", o: ["much", "any", "few"], a: "b" },
+                    { q: "I’ll be ready in ______ minutes.", o: ["some", "a few", "little"], a: "b" },
+                    { q: "We have _________ chairs but we need more.", o: ["much", "some", "few"], a: "c" }
+                ]
+            },
+            {
+                section: "DETERMINERS: MUCH AND MANY",
+                questions: [
+                    { q: "______________ cents are there in a dollar?", o: ["How much", "How many"], a: "b" },
+                    { q: "______________ kilometers are there in a mile?", o: ["How much", "How many"], a: "b" },
+                    { q: "______________ blood is there in a person’s body?", o: ["How much", "How many"], a: "a" },
+                    { q: "______________ air do we breathe every minute?", o: ["How much", "How many"], a: "a" },
+                    { q: "______________ chocolates does your friend eat?", o: ["How much", "How many"], a: "b" }
+                ]
+            },
+            {
+                section: "FUTURE CONTINUOUS: NEGATIVE WITH WILL",
+                readingText: "Tomorrow at four o’clock…",
+                questions: [
+                    { q: "I _______________ in my office.", o: ["willn’t work", "won’t work", "will not worked"], a: "b" },
+                    { q: "You _____________ on the beach.", o: ["will not lie", "don’t lie", "won’t lied"], a: "a" },
+                    { q: "He ____________ for the train.", o: ["will wait not", "won’t wait", "will not waits"], a: "b" },
+                    { q: "She ____________ in New York.", o: ["not will shop", "will not shop", "will shop not"], a: "b" },
+                    { q: "He __________ in the library.", o: ["willn’t study", "won’t study", "study won’t"], a: "b" }
+                ]
+            },
+            {
+                section: "FUTURE SIMPLE WITH WILL",
+                readingText: "I think the future will be very different. Children won't go to school, they'll have a robot teacher who teaches them at home. People won't drive normal cars, there will be special flying cars. As for me, when I grow up I'll be a vet because I like helping animals, and I won't get married until I'm at least 30!",
+                questions: [
+                    { q: "I think the future will be different.", o: ["True", "False"], a: "a" },
+                    { q: "I think children will have a normal teacher.", o: ["True", "False"], a: "b" },
+                    { q: "I think people will have special flying cars.", o: ["True", "False"], a: "a" },
+                    { q: "I want to be a vet.", o: ["True", "False"], a: "a" },
+                    { q: "I want to get married when I'm 20.", o: ["True", "False"], a: "b" }
+                ]
+            },
+             {
+                section: "FUTURE WITH BE GOING TO IN NEGATIVE",
+                questions: [
+                    { q: "Choose the correct sentence", o: ["Fred is going not to be a doctor.", "Fred not is going to be a doctor.", "Fred is not going to be a doctor."], a: "c" },
+                    { q: "Choose the correct sentence", o: ["They aren’t going to swim tomorrow.", "They going aren’t to swim tomorrow.", "They to swim aren’t going tomorrow."], a: "a" },
+                    { q: "Choose the correct sentence", o: ["She isn’t to paint her room going to.", "She isn’t going to her room paint.", "She isn’t going to paint her room."], a: "c" },
+                    { q: "Choose the correct sentence", o: ["I not am going to travel to France.", "I am not going to travel to France.", "I going am not to travel to France."], a: "b" },
+                ]
+            },
+            {
+                section: "“CAN” TO EXPRESS SURPRISE",
+                readingText: "Read the following sentences and choose an expression of surprise.",
+                questions: [
+                    { q: "I’ve been on an adventure holiday to Peru.", o: ["I can’t believe is raining this time of the year.", "Can you believe that amazing adventure!", "I can’t believe that, they broke up a year ago.", "Can you believe it! I did not know about it!"], a: "b" },
+                    { q: "Carla is getting married.", o: ["I can’t believe is raining this time of the year.", "Can you believe that amazing adventure!", "I can’t believe that, they broke up a year ago.", "Can you believe it! Congratulations!"], a: "d" },
+                    { q: "He got an email from his ex-girlfriend yesterday.", o: ["I can’t believe is raining this time of the year.", "Can you believe that amazing adventure!", "I can’t believe that, they broke up a year ago.", "Can you believe it! I did not know about it!"], a: "c" },
+                    { q: "The weather is getting worse.", o: ["I can’t believe is raining this time of the year.", "Can you believe that amazing adventure!", "I can’t believe that, they broke up a year ago.", "Can you believe it! I did not know about it!"], a: "a" },
+                ]
+            },
+            {
+                section: "MAY FOR PERMISSION",
+                questions: [
+                    { q: "You _____________ leave now if you wish.", o: ["may", "could"], a: "a" },
+                    { q: "__________ you open the window a bit, please?", o: ["Could", "May"], a: "a" },
+                    { q: "__________ you play the piano?", o: ["May", "Could"], a: "b" },
+                    { q: "Listen, please. You ____________ speak during this exam.", o: ["may not", "could not"], a: "a" },
+                    { q: "You ___________ smoke on the bus.", o: ["can’t", "may not"], a: "b" },
+                    { q: "_________ I sit here, please?", o: ["Can’t", "May"], a: "b" },
+                    { q: "Do you know if Mark __________ sing?", o: ["can", "may"], a: "a" },
+                ]
+            },
+             {
+                section: "WILL FOR FUTURE",
+                readingText: "For each situation choose the best prediction.",
+                questions: [
+                    { q: "Bob is going to take his driver’s test tomorrow. He didn’t practice.", o: ["He’ll probably fail.", "He probably will pass.", "He won’t probably pass."], a: "a" },
+                    { q: "It’s raining. George doesn’t have an umbrella.", o: ["He probably will get wet.", "He will probably get wet.", "He won’t probably get wet."], a: "b" },
+                    { q: "Andy has a very bad cold.", o: ["He probably won’t go out.", "He won’t probably go out.", "He probably will go out."], a: "a" },
+                    { q: "Nora didn’t sleep well last night.", o: ["She probably won’t be tired all day.", "She will probably be tired all day."], a: "b" },
+                    { q: "Phil loves movies. There is a new movie playing at the theater tonight.", o: ["He probably won’t go to the movies.", "He will probably go to the movies."], a: "b" },
+                    { q: "Jane ate too much dessert last night and now she has a stomachache.", o: ["She won’t eat dessert again.", "She wil eat dessert again."], a: "a" },
+                ]
+            },
+            {
+                section: "SIMPLE PAST / ORDERING PAST EVENTS",
+                questions: [
+                    { q: "Last Saturday, we ___________ a big art gallery in New York.", o: ["stayed", "visited", "traveled"], a: "b" },
+                    { q: "We ________ by bus and it _______ near a park.", o: ["stayed / traveled", "traveled / stopped", "visited / walked"], a: "b" },
+                    { q: "In the gallery we __________ at a lot of paintings and drawings.", o: ["liked", "used", "looked"], a: "c" },
+                    { q: "After that, we ___________ our favorite painting in our notebooks.", o: ["looked", "copied", "liked"], a: "b" }
+                ]
+            },
+            {
+                section: "PRESENT CONTINUOUS: EVENTS IN PROGRESS.",
+                questions: [
+                    { q: "I am _____________ a letter to my cousin in this moment.", o: ["write", "writing", "to write"], a: "b" },
+                    { q: "Sofia __________ a piece of cake with her friends now.", o: ["is eating", "eating", "eats"], a: "a" },
+                    { q: "Frank __________ in the pool right now.", o: ["is swimming", "is swim", "swims"], a: "a" }
+                ]
+            },
+            {
+                section: "PRESENT CONTINUOUS: TEMPORARY REPEATED ACTIONS",
+                questions: [
+                    { q: "We _____ currently ___________ around Australia.", o: ["are / travel", "are /traveling", "‘re / travel"], a: "b" },
+                    { q: "Maria ______ temporarily _________ with her parents.", o: ["‘s / lives", "‘s / living", "is / lives"], a: "b" },
+                    { q: "John _____________ after his grandparents this week.", o: ["‘s look", "is looks", "is looking"], a: "c" }
+                ]
+            },
+            {
+                section: "PRESENT SIMPLE: SPEECH ACT VERBS",
+                questions: [
+                    { q: "I __________ that if you travel, you should pay for your trip.", o: ["apologize", "recommend", "suggest"], a: "b" },
+                    { q: "I _________ for missing your class.", o: ["apologize", "recommend", "suggest"], a: "a" },
+                    { q: "For these reasons, I definitely ___________ staying in a city.", o: ["apologize", "recommend", "suggest"], a: "b" },
+                    { q: "She should __________ for causing all the damage.", o: ["apologize", "recommend", "suggest"], a: "a" }
+                ]
+            },
+            {
+                section: "REFLEXIVE PRONOUNS",
+                questions: [
+                    { q: "James wasn’t careful and he cut __________ with a knife.", o: ["him", "he", "himself"], a: "c" },
+                    { q: "My sister and I looked at __________ in the mirror", o: ["herself", "myself", "ourselves"], a: "c" },
+                    { q: "The repair shop was closed, so I fixed the car _________.", o: ["itself", "myself", "himself"], a: "b" },
+                    { q: "Did you guys enjoy ____________ at the party last night?", o: ["yourselves", "yourself", "myself"], a: "a" },
+                    { q: "Cats can get clean by licking __________.", o: ["itself", "themselves", "himself"], a: "b" }
+                ]
+            },
+            {
+                section: "THERE IS / THERE ARE IN NEGATIVE",
+                questions: [
+                    { q: "___________________ five shops.", o: ["There isn’t", "There aren’t"], a: "b" },
+                    { q: "___________________ a lot of restaurants.", o: ["There isn’t", "There aren’t"], a: "b" },
+                    { q: "___________________ a building.", o: ["There isn’t", "There aren’t"], a: "a" },
+                    { q: "___________________ parks near here.", o: ["There isn’t", "There aren’t"], a: "b" },
+                    { q: "___________________ a library.", o: ["There isn’t", "There aren’t"], a: "a" },
+                    { q: "___________________ a bus station.", o: ["There isn’t", "There aren’t"], a: "a" },
+                    { q: "___________________ a sports center.", o: ["There isn’t", "There aren’t"], a: "a" }
+                ]
+            },
+            {
+                section: "COMPOUND ADJECTIVES",
+                questions: [
+                    { q: "The child behaves well. He is a _________________________ child.", o: ["angry-looking", "well-behaved", "image-conscious"], a: "b" },
+                    { q: "That man dresses in a scruffy manner. He is a __________________________ man.", o: ["short-legged", "five-year", "scruffily-dressed"], a: "c" },
+                    { q: "They planned the attack in a very clever way. It was a very ___________________ attack.", o: ["cleverly-planned", "horrible-smelling", "well-behaved"], a: "a" },
+                    { q: "That man always looks rather angry. He is a rather ___________________ man.", o: ["cards-carrying", "angry-looking", "image-conscious"], a: "b" }
+                ]
+            },
+            {
+                section: "FORM: LITTLE vs A LITTLE",
+                questions: [
+                    { q: "Let’s have lunch at a restaurant, I have _______ money.", o: ["little", "a little"], a: "b" },
+                    { q: "Sorry, I can’t pay a restaurant. I have _________ money.", o: ["little", "a little"], a: "a" },
+                    { q: "I like my coffee with ______ sugar, only one small spoon.", o: ["little", "a little"], a: "b" },
+                    { q: "We have _______ time to finish the project, just 3 hours.", o: ["little", "a little"], a: "b" }
+                ]
+            },
+            {
+                section: "MODIFYING ADJECTIVES WITH ENOUGH",
+                questions: [
+                    { q: "My old car is too slow. It isn’t __________.", o: ["fast enough", "enough fast"], a: "a" },
+                    { q: "Yes, there are ________ to bake a cake.", o: ["eggs enough", "enough eggs"], a: "b" },
+                    { q: "Is it _______ to go to the beach today?", o: ["warm enough", "enough warm"], a: "a" },
+                    { q: "Where can I find ________ for the game?", o: ["people enough", "enough people"], a: "b" },
+                    { q: "Our teacher never gives us __________.", o: ["tests enough", "enough tests"], a: "b" },
+                    { q: "I’m not _________ to open this box.", o: ["strong enough", "enough strong"], a: "a" }
+                ]
+            },
+            {
+                section: "ADJECTIVES: SUPERLATIVES “ONE OF THE”",
+                questions: [
+                    { q: "My bag-pack is very old, I need a new ________________.", o: ["one", "ones", "one of the"], a: "a" },
+                    { q: "The new smartphones are better than the old ________________.", o: ["one", "ones", "one of the"], a: "b" },
+                    { q: "_________________ most adventurous things I have done is bungee jumping.", o: ["One", "Ones", "One of the"], a: "c" },
+                    { q: "_________________ biggest animals on earth are the elephants.", o: ["One", "Ones", "One of the"], a: "c" },
+                    { q: "If you buy 3 cupcakes, you get _____________________ free.", o: ["one", "ones", "one of the"], a: "a" },
+                    { q: "She needs new shoes, the old ___________________ are too small for her.", o: ["one", "ones", "one of the"], a: "b" }
+                ]
+            },
+            {
+                section: "IMPERATIVES",
+                questions: [
+                    { q: "I must see it first.", o: ["Let me see it first", "Let me not see it first."], a: "a" },
+                    { q: "We mustn’t worry about it.", o: ["Let’s worry about it.", "Let’s not worry about it."], a: "b" },
+                    { q: "He can go there.", o: ["Let him go there.", "Let him not to go there."], a: "a" },
+                    { q: "We should get up early.", o: ["Let’s get up early.", "Let’s not get up early."], a: "a" },
+                    { q: "She could go to the party.", o: ["Let her go to the party.", "Let her not go to the party."], a: "a" }
+                ]
+            },
+            {
+                section: "SUBORDINATING CONJUNCTIONS.",
+                questions: [
+                    { q: "I want to visit the Piramide del sol _____________ I go to Mexico.", o: ["though", "unless", "so that", "whenever"], a: "d" },
+                    { q: "This is the house __________ I used to stay when I was studying at the university.", o: ["whether", "where", "as", "if"], a: "b" },
+                    { q: "__________ you get the first place at school, I will buy you lunch.", o: ["So that", "If", "Though", "Where"], a: "b" },
+                    { q: "__________ you work hard, you won’t save enough to go on vacations.", o: ["Though", "Unless", "So that", "Whenever"], a: "b" },
+                    { q: "I am leaving tomorrow _________ you give me the permission or not.", o: ["whether", "where", "as", "if"], a: "a" },
+                    { q: "He could not get a ticket, _________ he got early to the stadium.", o: ["so that", "if", "though", "where"], a: "c" }
+                ]
+            },
+            {
+                section: "FUTURE IN THE PAST",
+                questions: [
+                    { q: "I knew he was angry, but I didn’t think he ___________", o: ["was fighting", "was going to fight", "will fight"], a: "b" },
+                    { q: "I knew you _____________________ your test. You didn’t study.", o: ["would fail", "were failing", "failed"], a: "a" },
+                    { q: "I lost the bus tickets the day before ____________ on our vacation trip.", o: ["were leaving", "would leaving", "would have been leaving"], a: "a" },
+                    { q: "I forgot I ____________________you today! I’m sorry.", o: ["was going to call", "would be calling", "will call"], a: "a" },
+                    { q: "She promised she __________________ the project last week, but she didn’t.", o: ["would finish", "will finish", "was finishing"], a: "a" },
+                    { q: "She asked whether he ______________, but there was nothing he could do.", o: ["was helping", "will help", "would help"], a: "c" },
+                    { q: "We __________________ on vacations, but my friends got sick so we couldn’t go.", o: ["were sent", "were going to be sent", "would send"], a: "b" },
+                    { q: "We were excited because next morning we ____________back home.", o: ["would go", "were going", "went"], a: "b" },
+                    { q: "I ___________________ a new car, but my budget didn’t allow me.", o: ["would buy", "bought", "was going to buy"], a: "c" },
+                    { q: "I told my friends not to call me that night, because I _______ to study for my math test.", o: ["would be studying", "was studying", "will be studying"], a: "a" }
+                ]
+            },
+            {
+                section: "FUTURE BE GOING TO",
+                questions: [
+                    { q: "We ______________ dinner this evening.", o: ["are going cook", "are going to cooking", "are going to cook"], a: "c" },
+                    { q: "Next summer, I ________________to England.", o: ["am going to travel", "‘m going travel", "am going traveling"], a: "a" },
+                    { q: "My sister María __________________ in Madrid.", o: ["is going to live", "is living", "is going living"], a: "a" },
+                    { q: "They ____________________ tennis this afternoon.", o: ["are going playing", "are going to play", "are going to playing"], a: "b" },
+                    { q: "My father __________________ a new car.", o: ["is buying", "is going to buying", "is going to buy"], a: "c" }
+                ]
+            },
+            {
+                section: "USED TO IN NEGATIVE",
+                questions: [
+                    { q: "I _________ in the twin towers.", o: ["used to work", "not used to work", "didn’t use to work"], a: "c" },
+                    { q: "The teacher ________ English in the classroom.", o: ["used not to speak", "didn’t use to speak", "did not used to speak"], a: "b" },
+                    { q: "He ___________ a lot.", o: ["didn’t use to write", "didn’t used to write", "didn’t used to wrote"], a: "a" },
+                    { q: "We _______ the classroom at 4:00 p.m.", o: ["didn’t use to leave", "didn’t used to leave", "didn’t used to left"], a: "a" }
+                ]
+            },
+            {
+                section: "PAST TENSES: SIMPLE PAST, PAST PROGRESSIVE, PAST PERFECT AND PAST PERFECT PROGRESSIVE",
+                questions: [
+                    { q: "A babysitter _____________________ to our house yesterday.", o: ["had come", "came", "had been coming", "was coming"], a: "b" },
+                    { q: "He ______________ to repair the window that he ___________ a few days before.", o: ["had wanted / broke", "wanted / had been breaking", "wanted / had broken"], a: "c" },
+                    { q: "Before he _______at my door, he __________ for a parking space for about ten minutes.", o: ["rang / looked", "rang / was looking", "rang / had been looking"], a: "c" },
+                    { q: "While the electrician ___________ the electricity, I _______________ the news.", o: ["was repairing / was reading", "repaired / read", "had repaired / had read"], a: "a" },
+                    { q: "Suddenly, I ______ ________ that they __________________ our street on live TV.", o: ["noticed / were showing", "noticed / showed", "noticed / had showed"], a: "a" },
+                    { q: "As we were talking, we _______________________ by a phone call.", o: ["had interrupted", "were interrupted", "had been interrupted"], a: "b" },
+                    { q: "I __________________ learning Chinese... but I suddenly __ _________ 2 months ago.", o: ["started / stopped", "had started / had stopped", "had start / stopped"], a: "a" }
+                ]
+            },
+            {
+                section: "TAG QUESTIONS",
+                questions: [
+                    { q: "Janeth won't let me use her car, ________?", o: ["will her", "won’t her", "do her"], a: "a" },
+                    { q: "We must turn in our homework tomorrow, __________?", o: ["must we", "mustn’t we", "don’t we"], a: "b" },
+                    { q: "My phone can’t download photos, _______?", o: ["can’t it", "can’t I", "can it"], a: "c" },
+                    { q: "They are going to a conference tomorrow, _________?", o: ["going they", "aren’t they", "are they"], a: "b" },
+                    { q: "We won't be back to school until next Monday, _______?", o: ["will not we", "will we", "won’t we"], a: "b" },
+                    { q: "John's father can bring Jamie and Aline, _______?", o: ["can he", "can’t he", "cannot him"], a: "b" }
+                ]
+            },
+            {
+                section: "FIRST AND SECOND CONDITIONAL",
+                questions: [
+                    { q: "(First conditional) If we ___________ harder, we __________ the exam.", o: ["don’t work / won’t pass", "didn’t work / wouldn’t pass"], a: "a" },
+                    { q: "(Second conditional) If she ____________ her laptop with her, she ______________ me.", o: ["had / would email", "doesn’t have / won’t email"], a: "a" },
+                    { q: "(First conditional) If she _____________ to the meeting, I __________________ either.", o: ["won’t go / don’t go", "doesn’t go / won’t go"], a: "b" },
+                    { q: "(First conditional) If the teacher _________ us lots of homework this weekend, I _________ happy.", o: ["give / won’t be", "gives / won’t be"], a: "b" },
+                    { q: "(Second conditional) If Lucy ___________ enough time, she ___________ more.", o: ["would have / traveled", "had / would travel"], a: "b" }
+                ]
+            },
+            {
+                section: "REPORTED SPEECH",
+                questions: [
+                    { q: "“He works in a bank”: she said that …", o: ["He worked in a bank.", "He didn’t work in a bank."], a: "a" },
+                    { q: "“We went out last night”: She said that …", o: ["they had gone last night.", "they had gone out last night."], a: "b" },
+                    { q: "“I’m coming!”: She said that …", o: ["She is coming.", "she was coming."], a: "b" },
+                    { q: "“I was waiting for you”: she said that…", o: ["she had been waiting for me.", "she had been waiting for you."], a: "a" },
+                    { q: "“Lucy will come later”: she said that…", o: ["Lucy would come later.", "Lucy wouldn’t come later."], a: "a" },
+                    { q: "“I can help you tomorrow.”: she said that…", o: ["I could help her tomorrow.", "She could help me tomorrow."], a: "b" },
+                    { q: "“You should go to bed early.”: She said that…", o: ["She should go to bed early.", "I should go to bed early."], a: "b" }
+                ]
+            },
+             {
+                section: "COULD TO TALK ABOUT POSSIBILITIES",
+                readingText: "I think the future will be very different. Children won't go to school, they'll have a robot teacher who teaches them at home. People won't drive normal cars, there will be special flying cars. As for me, when I grow up I'll be a vet because I like helping animals, and I won't get married until I'm at least 30!",
+                questions: [
+                    { q: "I think the future will be different.", o: ["True", "False"], a: "a" },
+                    { q: "I think children will have a normal teacher.", o: ["True", "False"], a: "b" },
+                    { q: "I think people will have special flying cars.", o: ["True", "False"], a: "a" },
+                    { q: "I want to be a vet.", o: ["True", "False"], a: "a" },
+                    { q: "I want to get married when I'm 20.", o: ["True", "False"], a: "b" }
+                ]
+            },
+        ];
+        
+        const quizForm = document.getElementById('quiz-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultsContainer = document.getElementById('results');
+        
+        let questionCounter = 0;
+        const correctAnswers = {};
+        const totalQuestions = quizData.reduce((acc, section) => acc + section.questions.length, 0);
+
+        // --- Function to build the quiz HTML from the data ---
+        function buildQuiz() {
+            let html = '';
+            const optionChars = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+            quizData.forEach(section => {
+                html += `<h2>${section.section}</h2>`;
+                
+                if (section.readingText) {
+                    html += `<div class="reading-text"><p>${section.readingText}</p></div>`;
+                }
+
+                section.questions.forEach((qData, qIndex) => {
+                    questionCounter++;
+                    const questionId = `q${questionCounter}`;
+                    correctAnswers[questionId] = qData.a;
+                    
+                    html += `<div class="question-block" id="${questionId}-block">`;
+                    html += `<p>${qIndex + 1}. ${qData.q}</p>`;
+                    html += `<div class="options">`;
+                    
+                    qData.o.forEach((optionText, optionIndex) => {
+                        const optionValue = optionChars[optionIndex];
+                        html += `<label><input type="radio" name="${questionId}" value="${optionValue}"> <span>${optionText}</span></label>`;
+                    });
+
+                    html += `</div></div>`;
+                });
+            });
+            quizForm.innerHTML = html;
+        }
+
+
+        // --- Core Logic for the Quiz ---
+        function checkAnswers() {
+            let score = 0;
+            window.scrollTo(0,0); // Scroll to top to see results
+
+            const radioButtons = quizForm.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.disabled = true);
+
+            for (const questionId in correctAnswers) {
+                const correctAnswer = correctAnswers[questionId];
+                const selectedOption = quizForm.querySelector(`input[name="${questionId}"]:checked`);
+                const questionBlock = document.getElementById(`${questionId}-block`);
+                const labels = questionBlock.querySelectorAll('label');
+
+                if (selectedOption) {
+                    const userAnswer = selectedOption.value;
+                    const selectedLabel = selectedOption.parentElement;
+
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                        selectedLabel.classList.add('correct');
+                    } else {
+                        selectedLabel.classList.add('incorrect');
+                        labels.forEach(label => {
+                            if (label.querySelector('input').value === correctAnswer) {
+                                label.classList.add('correct');
+                            }
+                        });
+                    }
+                } else {
+                    // If no answer was selected, just highlight the correct one
+                     labels.forEach(label => {
+                        if (label.querySelector('input').value === correctAnswer) {
+                            label.classList.add('correct');
+                        }
+                    });
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            resultsContainer.innerHTML = `Tu resultado: ${percentage}%`;
+            resultsContainer.classList.remove('hidden');
+
+            submitBtn.classList.add('hidden');
+            resetBtn.classList.remove('hidden');
+        }
+
+        function resetExam() {
+            quizForm.reset();
+            window.scrollTo(0,0);
+
+            const radioButtons = quizForm.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.disabled = false);
+
+            const allLabels = quizForm.querySelectorAll('label');
+            allLabels.forEach(label => {
+                label.classList.remove('correct', 'incorrect');
+            });
+
+            resultsContainer.classList.add('hidden');
+            resetBtn.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+        }
+        
+        // --- Initialize the quiz on page load ---
+        buildQuiz();
+    </script>
+
+</body>
+</html>

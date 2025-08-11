@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen 2 Interactivo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #eef;
+            padding-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .question-section {
+            margin-top: 20px;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background-color: #f9f9f9;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .question-block p {
+            font-weight: bold;
+            margin-top: 0;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0 8px 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-size: 0.95em;
+            line-height: 1.3;
+        }
+
+        label:hover {
+            background-color: #e9ecef;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .submit-button,
+        .reset-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button {
+            background-color: #28a745;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+        }
+
+        .reset-button {
+            background-color: #007bff;
+        }
+
+        .reset-button:hover {
+            background-color: #0056b3;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* Estilos para las respuestas */
+        .correct-answer {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            font-weight: bold;
+        }
+
+        .incorrect-answer {
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+
+        .show-correct {
+            font-weight: bold;
+            color: #155724;
+        }
+
+        /* Responsive Design para móviles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+                margin: 0;
+                border-radius: 5px;
+            }
+
+            h1,
+            h2 {
+                font-size: 1.5em;
+                text-align: center;
+            }
+
+            .question-block {
+                padding: 12px;
+                margin-bottom: 15px;
+            }
+
+            .question-block p {
+                font-size: 0.95em;
+            }
+
+            label {
+                padding: 10px;
+                margin: 6px 0 6px 5px;
+                font-size: 0.9em;
+            }
+
+            input[type="radio"] {
+                transform: scale(1.2);
+                margin-right: 8px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .submit-button,
+            .reset-button {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            #results {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1,
+            h2 {
+                font-size: 1.3em;
+            }
+
+            .question-block {
+                padding: 10px;
+            }
+
+            .question-block p {
+                font-size: 0.9em;
+            }
+
+            label {
+                font-size: 0.85em;
+                padding: 8px;
+            }
+
+            #results {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Examen 2</h1>
+        <p>Selecciona la respuesta correcta para cada pregunta y presiona el botón al final para ver tus resultados.</p>
+
+        <form id="quizForm">
+            <!-- Las preguntas se insertarán aquí con JavaScript -->
+        </form>
+
+        <div class="button-container">
+            <button type="button" class="submit-button" onclick="checkAnswers()">Corregir Examen</button>
+            <button type="button" class="reset-button" onclick="resetQuiz()" style="display: none;">Reiniciar
+                Examen</button>
+        </div>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                category: "VOCABULARY",
+                questions: [
+                    { q: "Mr. and Mrs Maddox usually ___________ at the weekend. They buy everything they need.", o: { a: "go shopping", b: "get on", c: "get dressed" }, a: "a" },
+                    { q: "Peter _____________ the school bus at 8:15 every morning.", o: { a: "goes shopping", b: "gets on", c: "gets dressed" }, a: "b" },
+                    { q: "Jack __________ for the school before breakfast. He wears trousers and a jumper.", o: { a: "goes shopping", b: "gets on", c: "gets dressed" }, a: "c" },
+                    { q: "Jane and Marilyn ______________ every Sunday. Jane usually sweeps the floor and dusts the furniture.", o: { a: "do the homework", b: "do the housework", c: "do the laundry" }, a: "b" },
+                    { q: "Joseph ___________ in the school canteen every day. He usually eats a hamburger.", o: { a: "have lunch", b: "has lunch", c: "to have lunch" }, a: "b" },
+                    { q: "There are two students ______ the class.", o: { a: "in", b: "on", c: "next" }, a: "a" },
+                    { q: "My pencil is _______ the books and the notebooks.", o: { a: "next", b: "on", c: "between" }, a: "c" },
+                    { q: "The red car is ___________ of the house.", o: { a: "behind", b: "next to", c: "in front" }, a: "c" },
+                    { q: "Her hair is long and _________.", o: { a: "curly", b: "happy", c: "late" }, a: "a" },
+                    { q: "He drives a bright red sports car. It’s very __________.", o: { a: "wild", b: "fast", c: "tall" }, a: "b" },
+                    { q: "This house is _________ and old. It has five bedrooms.", o: { a: "electric", b: "awful", c: "big" }, a: "c" },
+                    { q: "The food at this supermarket is always __________.", o: { a: "empty", b: "fresh", c: "gentle" }, a: "b" },
+                    { q: "My family grew up in a __________ house in Peru.", o: { a: "comfortable", b: "friendly", c: "awful" }, a: "a" },
+                    { q: "My cousin Gabriel is very ________. Everyone loves him.", o: { a: "awful", b: "friendly", c: "honest" }, a: "b" },
+                    { q: "Which ordinal number comes before 8th?", o: { a: "eighth", b: "seventh", c: "ninth" }, a: "b" },
+                    { q: "Which of the following is not an ordinal number?", o: { a: "eight", b: "fifth", c: "sixth" }, a: "a" },
+                    { q: "January is the ______ month of the year.", o: { a: "second", b: "first", c: "third" }, a: "b" },
+                    { q: "Which of the following things can you buy at a “pharmacy”?", o: { a: "medicine", b: "books", c: "clothes" }, a: "a" },
+                    { q: "What do people often do at a “stadium”?", o: { a: "get on a train", b: "watch a movie", c: "play baseball" }, a: "c" },
+                    { q: "It’s the second road _________ the left.", o: { a: "at", b: "to", c: "on" }, a: "c" },
+                    { q: "______ right at the crossroads.", o: { a: "Turn", b: "Turn to", c: "Turn to the" }, a: "a" },
+                    { q: "A _________ works in a post office and brings letters.", o: { a: "student", b: "postal worker", c: "firefighter" }, a: "b" },
+                    { q: "A _________ fights fires and drives a fire engine.", o: { a: "chef", b: "accountant", c: "firefighter" }, a: "c" },
+                    { q: "You can ________ words in a dictionary.", o: { a: "look after", b: "look up", c: "look over" }, a: "b" },
+                    { q: "If the TV isn’t loud enough, turn it _____ a little.", o: { a: "off", b: "up", c: "down" }, a: "b" },
+                    { q: "I can’t hear you. Can you speak ______ please?", o: { a: "up", b: "over", c: "out" }, a: "a" },
+                    { q: "We had to ________ the car because we saw a police officer.", o: { a: "broke down", b: "slow down", c: "turn down" }, a: "b" },
+                    { q: "Look! The plane is _________!", o: { a: "taking over", b: "taking off", c: "taking up" }, a: "b" },
+                    { q: "They don’t like each other. They don’t ____________ very well.", o: { a: "get on", b: "get in", c: "get along" }, a: "c" },
+                    { q: "Where do you sleep at night?", o: { a: "In the dining room", b: "In the bedroom", c: "In the bathroom" }, a: "b" },
+                    { q: "Where do you wash your hair?", o: { a: "In the living room", b: "In the bedroom", c: "In the bathroom" }, a: "c" },
+                    { q: "Which of the following help you keep your balance?", o: { a: "ears", b: "hair", c: "eyes" }, a: "a" },
+                    { q: "Which body part allows you to have the sense of smell?", o: { a: "nose", b: "eyes", c: "ears" }, a: "a" },
+                    { q: "I’ve had _________ since I was a child. I get these awful headaches and feel nauseous.", o: { a: "fevers", b: "migraines", c: "cough" }, a: "b" },
+                    { q: "I have a ________ nose. I think I have a cold.", o: { a: "runny", b: "itchy", c: "swollen" }, a: "a" },
+                    { q: "Frost happens when it’s __________.", o: { a: "windy", b: "cold", c: "hot" }, a: "b" },
+                    { q: "Hail is ________.", o: { a: "light rain", b: "strong winds", c: "ice balls" }, a: "c" },
+                    { q: "It’s cloudy and _________ outside. Bring an umbrella with you, Amy!", o: { a: "rainy", b: "foggy", c: "windy" }, a: "a" },
+                    { q: "What season has dark clouds and very cold temperature?", o: { a: "Autumn", b: "Winter", c: "Summer" }, a: "b" },
+                    { q: "What season is very hot and dry?", o: { a: "Autumn", b: "Winter", c: "Summer" }, a: "c" }
+                ]
+            },
+            {
+                category: "ADVERBIAL PHRASES",
+                questions: [
+                    { q: "If you want to pass your exams, you must study very hard ____ .", o: { a: "FIRST", b: "NEXT", c: "THEN", d: "FINALLY" }, a: "d" },
+                    { q: "When you cook vegetables, you should wash them ____ .", o: { a: "FIRST", b: "NEXT", c: "THEN", d: "FINALLY" }, a: "a" },
+                    { q: "James was ill for a week before he ____ went to the doctor.", o: { a: "FIRST", b: "NEXT", c: "THEN", d: "FINALLY" }, a: "d" },
+                    { q: "Tom and Sarah travel a lot. They don’t know where to go _______.", o: { a: "FIRST", b: "NEXT", c: "THEN", d: "FINALLY" }, a: "b" }
+                ]
+            },
+            {
+                category: "CAN",
+                questions: [
+                    { q: "She _________ climb that tree.", o: { a: "can", b: "cans", c: "is can", d: "does can" }, a: "a" },
+                    { q: "_________ I have a sandwich please?", o: { a: "Am", b: "Can", c: "Do", d: "Does" }, a: "b" },
+                    { q: "We _________ the moon right now because it is behind the clouds.", o: { a: "can see", b: "see", c: "are seeing", d: "can't see" }, a: "d" },
+                    { q: "You _________ use my computer right now. I need it to do some work.", o: { a: "can't", b: "can", c: "are", d: "not" }, a: "a" }
+                ]
+            },
+            {
+                category: "COULD",
+                questions: [
+                    { q: "When he was young, he ________ swim very well. He won medals and championships!", o: { a: "Can", b: "had to", c: "can", d: "could" }, a: "d" },
+                    { q: "I left my purse at home. Lily, ________ you lend me ten dollars?", o: { a: "Can’t", b: "may", c: "could", d: "shouldn't" }, a: "c" },
+                    { q: "Lindsay watched the movie in French and ________ understand very much of it.", o: { a: "Hadn’t to", b: "didn't have to", c: "can't", d: "couldn't" }, a: "d" }
+                ]
+            },
+            {
+                category: "COMPARATIVE ADJECTIVES",
+                questions: [
+                    { q: "Beth is ______than Eduardo.", o: { a: "more short", b: "short", c: "shorter", d: "more shorter" }, a: "c" },
+                    { q: "The blue dress is ______ than the yellow dress.", o: { a: "beautiful", b: "most beautiful", c: "more beautiful", d: "beautifuller" }, a: "c" },
+                    { q: "My cat is ______ than your cat.", o: { a: "big", b: "bigger", c: "more big", d: "more bigger" }, a: "b" },
+                    { q: "His kitchen is _______ than her kitchen.", o: { a: "cleaner", b: "more clean", c: "clean", d: "more cleaner" }, a: "a" },
+                    { q: "This test is ______ than the test we took yesterday.", o: { a: "more difficult", b: "most difficult", c: "difficult", d: "most difficulter" }, a: "a" }
+                ]
+            },
+            {
+                category: "FIRST CONDITIONAL",
+                questions: [
+                    { q: "I will go to the cinema if I ____________ well in my English test.", o: { a: "will do", b: "doing", c: "do", d: "did" }, a: "c" },
+                    { q: "What ______________ if you don't do well in the test?", o: { a: "will happen", b: "happened", c: "happens", d: "is happen" }, a: "a" },
+                    { q: "If it _________ a comedy, I won't watch the film.", o: { a: "doesn't", b: "isn't", c: "won't", d: "won't be" }, a: "b" },
+                    { q: "If you __________ carefully, you __________ have an accident.", o: { a: "will drive / don't", b: "drive / aren't", c: "will drive / not", d: "drive / won't" }, a: "d" }
+                ]
+            },
+            {
+                category: "GOING TO",
+                questions: [
+                    { q: "Rebecca is __________ have a baby next month.", o: { a: "go to", b: "goes to", c: "going", d: "going to" }, a: "d" },
+                    { q: "______ you going to cook supper?", o: { a: "Will", b: "Are", c: "Do", d: "What" }, a: "b" },
+                    { q: "What are you going to __________ this evening?", o: { a: "wore", b: "wear", c: "wearing", d: "wears" }, a: "b" },
+                    { q: "Be careful or you ___________ fall.", o: { a: "will not", b: "are", c: "are go to", d: "are going to" }, a: "d" }
+                ]
+            },
+            {
+                category: "HAVE TO",
+                questions: [
+                    { q: "Yesterday I ________ finish my geography project.", o: { a: "must", b: "mustn't", c: "had to", d: "have to" }, a: "c" },
+                    { q: "She will ________ wait in line like everyone else.", o: { a: "must", b: "have to", c: "has to", d: "had to" }, a: "b" },
+                    { q: "All employees ________ on time for work.", o: { a: "must to be", b: "mustn't", c: "have to be", d: "haven’t to" }, a: "c" },
+                    { q: "We ________ forget to take the chicken out of the freezer.", o: { a: "have to not", b: "must", c: "don’t have to", d: "had to" }, a: "c" }
+                ]
+            },
+            {
+                category: "IMPERATIVES",
+                questions: [
+                    { q: "Please _____ in, you don't have to knock.", o: { a: "coming", b: "come", c: "came", d: "to come" }, a: "b" },
+                    { q: "I don't want to see you again, ______ out of here.", o: { a: "get", b: "getting", c: "going", d: "to go" }, a: "a" },
+                    { q: "What did I tell you? _____ the blackboard.", o: { a: "to clean", b: "to cleaning", c: "clean", d: "cleaned" }, a: "c" },
+                    { q: "______ regularly if you want to be successful.", o: { a: "Studying", b: "Studied", c: "To study", d: "Study" }, a: "d" }
+                ]
+            },
+            {
+                category: "PAST CONTINUOUS",
+                questions: [
+                    { q: "We _______________ down when we saw the woman.", o: { a: "walked", b: "were walked", c: "were walking", d: "walking" }, a: "c" },
+                    { q: "While I ___________ for English test yesterday, my brother _________ fun with his friends.", o: { a: "was studying / was having", b: "studied / was having", c: "was studied / had", d: "was studying / had" }, a: "a" },
+                    { q: "What did you say? I _______________ to you.", o: { a: "am not listening", b: "wasn't listening", c: "didn't listening", d: "don't listen" }, a: "b" },
+                    { q: "I ___________________ TV when I ____________ a loud noise.", o: { a: "was watching / was hearing", b: "watched / was hearing", c: "watched / heard", d: "was watching / heard" }, a: "d" }
+                ]
+            },
+            {
+                category: "PAST SIMPLE – PAST CONTINUOUS",
+                questions: [
+                    { q: "Sylvia _____________ when she ___________ the DVDs.", o: { a: "was running / dropped", b: "ran / dropped", c: "was running / was dropping", d: "ran / was dropping" }, a: "a" },
+                    { q: "While Steve ___________ a documentary, he __________ asleep.", o: { a: "was watched / fell", b: "was watching / fell", c: "watched / was falling", d: "was watching / felt" }, a: "b" },
+                    { q: "They _________ when you _________ for remote control.", o: { a: "aren't listening / were asking", b: "weren't listening / were asking", c: "weren't listening / asked" }, a: "c" },
+                    { q: "______ you __________ anything when I ______ you?", o: { a: "Are / doing / called", b: "Were / doing / calling", c: "Did / do / was calling", d: "Were / doing / called" }, a: "d" },
+                    { q: "________ you ____________ my friends while you ______________ to school?", o: { a: "Are / see / went", b: "Did / see / were going", c: "Did / saw / were going", d: "Were / see / went" }, a: "b" }
+                ]
+            },
+            {
+                category: "PHRASAL VERBS",
+                questions: [
+                    { q: "Put your shoes _______. It’s too cold to walk around barefoot.", o: { a: "down", b: "on", c: "up" }, a: "b" },
+                    { q: "You must get ________ now or you will be late for school.", o: { a: "down", b: "up", c: "on" }, a: "b" },
+                    { q: "Sit ________, please. I’ll be with you in a minute.", o: { a: "down", b: "up", c: "on" }, a: "a" },
+                    { q: "Could you write this word _________ for me, please?", o: { a: "down", b: "up", c: "on" }, a: "a" },
+                    { q: "Don’t give _______ singing. You are very talented.", o: { a: "down", b: "up", c: "on" }, a: "b" },
+                    { q: "Where is the fitting room? I’d like to try ________ these jeans.", o: { a: "down", b: "up", c: "on" }, a: "c" },
+                    { q: "My little sister woke me ______ in the middle of the night.", o: { a: "down", b: "on", c: "up" }, a: "c" }
+                ]
+            },
+            {
+                category: "PRESENT CONTINUOUS FOR FUTURE",
+                questions: [
+                    { q: "A: What are you doing __________? B: I haven't decided yet. What are you up to?", o: { a: "at the moment", b: "now", c: "this weekend", d: "right now" }, a: "c" },
+                    { q: "________ you doing anything this evening?", o: { a: "Will", b: "Are", c: "Do", d: "Shall" }, a: "b" },
+                    { q: "Which one is different?", o: { a: "I am waiting for my sister now.", b: "I am meeting my parents for dinner tomorrow.", c: "Listen, the baby is crying.", d: "It is raining outside at the moment." }, a: "b" },
+                    { q: "My family is very excited because my brother ____________ tomorrow!", o: { a: "will get married", b: "is going to get married", c: "will be get married", d: "is getting married" }, a: "d" },
+                    { q: "Are you ____________ soon?", o: { a: "leave", b: "left", c: "leaving", d: "will leave" }, a: "c" }
+                ]
+            },
+            {
+                category: "PRESENT PERFECT",
+                questions: [
+                    { q: "I _____________ my homework yet.", o: { a: "have finish", b: "has finished", c: "did finished", d: "haven't finished" }, a: "d" },
+                    { q: "My father is on the way. He ____________ home yet.", o: { a: "haven't arrived", b: "hasn't arrived", c: "didn't arrived", d: "arrived" }, a: "b" },
+                    { q: "I am not hungry. I have _______ eaten.", o: { a: "yet", b: "now", c: "just", d: "ever" }, a: "c" },
+                    { q: "I have never ___________ to Paris.", o: { a: "been", b: "went", c: "go", d: "was" }, a: "a" },
+                    { q: "________ you ever been to New York?", o: { a: "Are", b: "Were", c: "Do", d: "Have" }, a: "d" }
+                ]
+            },
+            {
+                category: "SHOULD",
+                questions: [
+                    { q: "I think you __________ eat so much chocolate. It is not good for your health.", o: { a: "have to", b: "mustn't", c: "don't have to", d: "shouldn't" }, a: "d" },
+                    { q: "You ____________ drink more water instead of fizzy drinks. It is better for your health.", o: { a: "should", b: "don't have to", c: "have to", d: "mustn't" }, a: "a" },
+                    { q: "You _______ be more careful when you do your homework. Most of your answers are incorrect!", o: { a: "have to", b: "shouldn't", c: "should", d: "mustn't" }, a: "c" },
+                    { q: "You ________ wash your car every week. You waste much water.", o: { a: "should", b: "shouldn't", c: "must", d: "have to" }, a: "b" }
+                ]
+            },
+            {
+                category: "SOME / ANY – MUCH / MANY",
+                questions: [
+                    { q: "Would you like ___________ apple juice?", o: { a: "many", b: "a few", c: "some", d: "any" }, a: "c" },
+                    { q: "There is _______ food in the fridge.", o: { a: "many", b: "much", c: "any", d: "a few" }, a: "b" },
+                    { q: "How _______ did your computer cost?", o: { a: "many", b: "some", c: "any", d: "much" }, a: "d" },
+                    { q: "There are __________ books on the table.", o: { a: "any", b: "much", c: "many", d: "little" }, a: "c" },
+                    { q: "Is there __________ vegetable in the fridge?", o: { a: "any", b: "many", c: "very", d: "a lot" }, a: "a" },
+                    { q: "There are a ______ eggs in the basket.", o: { a: "little", b: "much", c: "many", d: "few" }, a: "d" },
+                    { q: "He is very rich. There is ______ money in his wallet.", o: { a: "some", b: "many", c: "any", d: "a lot of" }, a: "d" },
+                    { q: "How _______ water does he drink?", o: { a: "much", b: "many", c: "some", d: "any" }, a: "a" }
+                ]
+            },
+            {
+                category: "SUPERLATIVES",
+                questions: [
+                    { q: "Down is ____________ person in his family.", o: { a: "taller", b: "tallest", c: "the tallest", d: "more taller" }, a: "c" },
+                    { q: "All of your friends are nice. But George is ___________.", o: { a: "the nicer", b: "the nicest", c: "nicest", d: "more nice" }, a: "b" },
+                    { q: "Which one is wrong?", o: { a: "good - the best", b: "far - the furthest", c: "more - the most", d: "bad - the baddest" }, a: "d" },
+                    { q: "This is the ___________ tennis court in this town.", o: { a: "bigger", b: "more big", c: "bigger than", d: "biggest" }, a: "d" },
+                    { q: "David is ___________ of tree brothers.", o: { a: "the older", b: "the oldest", c: "oldler than", d: "most older" }, a: "b" }
+                ]
+            },
+            {
+                category: "COUNTABLE AND UNCOUNTABLE NOUNS",
+                questions: [
+                    { q: "Some children don't eat ______ fruit.", o: { a: "many", b: "some", c: "much", d: "are" }, a: "c" },
+                    { q: "My daughter never has _________ apple or __________ banana at lunch.", o: { a: "an / a", b: "an / an", c: "some / any", d: "a / a" }, a: "a" },
+                    { q: "My father doesn't eat _______ meat. But he is not a vegetarian.", o: { a: "a", b: "some", c: "many", d: "any" }, a: "d" },
+                    { q: "My brother always prefers ________ ice cream for dessert.", o: { a: "any", b: "a", c: "some", d: "many" }, a: "c" },
+                    { q: "We don’t have _______ sugar. Can you go to the shops to buy ______?", o: { a: "some / any", b: "any / some", c: "any / many", d: "a / some" }, a: "b" }
+                ]
+            },
+            {
+                category: "WILL AND WON’T",
+                questions: [
+                    { q: "People will ___________ on the moon in the future.", o: { a: "living", b: "live", c: "are live", d: "be live" }, a: "b" },
+                    { q: "I _______ return the book after I read it.", o: { a: "will", b: "am", c: "not", d: "going to" }, a: "a" },
+                    { q: "Tom _____________ at eight tomorrow morning.", o: { a: "will arrive", b: "arrived", c: "will going to arrive", d: "will have" }, a: "a" },
+                    { q: "A: This letter is in French, and I don't know French. Can you help me? B: Sure, I ______ it for you.", o: { a: "am going to translate", b: "won't translate", c: "will translate", d: "am translate" }, a: "c" }
+                ]
+            },
+            {
+                category: "ZERO CONDITIONAL",
+                questions: [
+                    { q: "If you eat fast food,", o: { a: "you gained weight.", b: "you gain weight.", c: "you would have gained weight.", d: "you have gained weight." }, a: "b" },
+                    { q: "If you study hard,", o: { a: "you would get good grades.", b: "you got good grades.", c: "you get good grades.", d: "you will good grades." }, a: "c" },
+                    { q: "When she works early,", o: { a: "she wakes up early.", b: "she wake up early.", c: "she woke up early.", d: "she wakes up late." }, a: "a" },
+                    { q: "I always wear a jacket", o: { a: "when it is cold.", b: "when it will be cold.", c: "when it was cold.", d: "when it would be cold." }, a: "a" }
+                ]
+            },
+            {
+                category: "WOULD LIKE",
+                questions: [
+                    { q: "Tom: Hi Mike, ____________________? Mike: No, Not at all, Why? Tom: Would you like to come over tomorrow? I am going to watch movies at home. Mike: That would be great.", o: { a: "Are you busy tomorrow", b: "Are you free tonight", c: "Do you have enough time", d: "Do you like horror movies" }, a: "a" },
+                    { q: "David: Hi Alex, David is calling. Would you like to play computer games with me tomorrow? Alex: ______________________________. David: I am sorry to hear that.", o: { a: "It would be great", b: "It seems great for you", c: "I would love to but I hurt my arm yesterday." }, a: "c" },
+                    { q: "Bruce: What are you doing tonight? Would you like to go out? Tim: __________________________.", o: { a: "Sorry, but I am not busy tonight.", b: "I'd like to, but my cousin is going to visit me.", c: "Sure, What kind of movie is it?", d: "Yes, I am, but I like going out." }, a: "b" },
+                    { q: "Kevin: We have an important exam the next day. __________? Tim: That would be very nice.", o: { a: "Do you study enough", b: "Are you ready for the exam?", c: "Would you like to study together", d: "Are you studying" }, a: "c" },
+                    { q: "Frank: ________________________? Abby: Thank you for asking me, but I am afraid, I can't.", o: { a: "Do you like going to the concerts", b: "Would you like to go to the shopping mall with me", c: "Do you like sci-fi movies", d: "What kind of movie would you like to watch" }, a: "b" }
+                ]
+            },
+            {
+                category: "PASSIVE VOICE",
+                questions: [
+                    { q: "Every year at least five houses _______________ in our neighborhood.", o: { a: "are robbed", b: "rob", c: "are robbing", d: "were robbed" }, a: "a" },
+                    { q: "Some people think that women ______________ as equals.", o: { a: "didn't treat", b: "aren't treated", c: "wasn't treated", d: "isn't treat" }, a: "b" },
+                    { q: "Choose the correct active form of this sentence: \"Chocolate is loved by everybody.", o: { a: "Everybody is loving chocolate.", b: "Chocolate loves everybody.", c: "Everybody loves chocolate.", d: "Everybody is love chocolate." }, a: "c" }
+                ]
+            },
+            {
+                category: "RELATIVE CLAUSES",
+                questions: [
+                    { q: "The man _________________ was speaking to us was very tall.", o: { a: "who", b: "which", c: "whose", d: "where" }, a: "a" },
+                    { q: "The woman _________________ bought the dress did not speak English.", o: { a: "Which", b: "where", c: "who", d: "whose" }, a: "c" },
+                    { q: "The people _________________ flight was cancelled were upset.", o: { a: "whose", b: "where", c: "which", d: "who" }, a: "a" },
+                    { q: "Do you know anyone _________________ speaks Japanese?", o: { a: "which", b: "that or which", c: "that or who", d: "where" }, a: "c" }
+                ]
+            },
+            {
+                category: "PRESENT SIMPLE – FREQUENCY ADVERBS",
+                questions: [
+                    { q: "Andrea lives next door so we _____ see her.", o: { a: "never", b: "often", c: "rarely", d: "almost never" }, a: "b" },
+                    { q: "Nancy and I [30%] _____ go out for coffee together.", o: { a: "never", b: "frequently", c: "occasionally", d: "almost" }, a: "c" },
+                    { q: "We meet _____ at the Annual General Meeting.", o: { a: "never", b: "every day", c: "yearly", d: "usually" }, a: "c" },
+                    { q: "My doctor __________.", o: { a: "yearly checks my health", b: "checks yearly my health", c: "checks my health yearly" }, a: "c" }
+                ]
+            },
+            {
+                category: "DEMONSTRATIVES",
+                questions: [
+                    { q: "Look at … birds up there in the tree.", o: { a: "this", b: "these", c: "those", d: "that" }, a: "c" },
+                    { q: "Hello, Dr. Smith. Could you please look at … cut on my finger?", o: { a: "this", b: "that", c: "these", d: "those" }, a: "a" },
+                    { q: "Are … your books over there on the table?", o: { a: "these", b: "those", c: "this", d: "that" }, a: "b" },
+                    { q: "Maybe we can ask … policeman over there for directions.", o: { a: "that", b: "these", c: "those", d: "this" }, a: "a" }
+                ]
+            },
+            {
+                category: "POSSESSIVES (‘S)",
+                questions: [
+                    { q: "This car is my car, and that car is ….", o: { a: "Tom", b: "Toms", c: "Tom’s" }, a: "c" },
+                    { q: "Monday was their last … to study before their test on Tuesday.", o: { a: "days’", b: "day’s", c: "day" }, a: "c" },
+                    { q: "We need some pens. Where are your …?", o: { a: "pens", b: "pen’s", c: "pens’" }, a: "a" },
+                    { q: "How many … did the children eat at the park?", o: { a: "chocolate", b: "chocolate’s", c: "chocolates" }, a: "c" },
+                    { q: "… bicycle is broken, so he’s going to take a bus to work today.", o: { a: "Robert’s", b: "Roberts’", c: "Robert" }, a: "a" }
+                ]
+            }
+        ];
+
+        const form = document.getElementById('quizForm');
+        let questionCounter = 0;
+
+        // Cargar las preguntas en la página
+        quizData.forEach(categoryData => {
+            const categoryHeader = document.createElement('h2');
+            categoryHeader.className = 'question-section';
+            categoryHeader.textContent = categoryData.category;
+            form.appendChild(categoryHeader);
+
+            categoryData.questions.forEach(qData => {
+                questionCounter++;
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'question-block';
+
+                const questionText = document.createElement('p');
+                // Quita el número del inicio si existe (e.g., "1. Question text")
+                questionText.textContent = `${questionCounter}. ${qData.q.replace(/^\d+\.\s*/, '')}`;
+                questionBlock.appendChild(questionText);
+
+                for (const key in qData.o) {
+                    const label = document.createElement('label');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q${questionCounter}`;
+                    radio.value = key;
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(` ${key}) ${qData.o[key]}`));
+                    questionBlock.appendChild(label);
+                }
+                form.appendChild(questionBlock);
+            });
+        });
+
+        function checkAnswers() {
+            let score = 0;
+            let currentQuestionIndex = 0;
+
+            // Primero, limpiar todos los estilos previos
+            const allLabels = document.querySelectorAll('#quizForm label');
+            allLabels.forEach(label => {
+                label.className = '';
+            });
+
+            quizData.forEach(categoryData => {
+                categoryData.questions.forEach(qData => {
+                    currentQuestionIndex++;
+                    const questionName = `q${currentQuestionIndex}`;
+                    const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+
+                    const correctLabel = document.querySelector(`input[name="${questionName}"][value="${qData.a}"]`).parentElement;
+
+                    if (selectedOption) {
+                        const userAnswer = selectedOption.value;
+                        const userLabel = selectedOption.parentElement;
+
+                        if (userAnswer === qData.a) {
+                            score++;
+                            userLabel.className = 'correct-answer';
+                        } else {
+                            userLabel.className = 'incorrect-answer';
+                            correctLabel.classList.add('show-correct');
+                        }
+                    } else {
+                        // Marcar la respuesta correcta si el usuario no contestó
+                        correctLabel.classList.add('show-correct');
+                    }
+                });
+            });
+
+            const resultsDiv = document.getElementById('results');
+            const percentage = Math.round((score / questionCounter) * 100);
+            resultsDiv.innerHTML = `Tu puntuación es: ${score} de ${questionCounter} (${percentage}%)`;
+            if (score > (questionCounter * 0.7)) {
+                resultsDiv.style.backgroundColor = '#d4edda';
+                resultsDiv.style.color = '#155724';
+            } else {
+                resultsDiv.style.backgroundColor = '#f8d7da';
+                resultsDiv.style.color = '#721c24';
+            }
+
+            // Mostrar el botón de reinicio
+            document.querySelector('.reset-button').style.display = 'block';
+
+            // Ir al inicio de los resultados
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            // Limpiar todas las respuestas seleccionadas
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.checked = false;
+            });
+
+            // Limpiar los resultados
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            // Limpiar los estilos de las respuestas
+            const labels = document.querySelectorAll('label');
+            labels.forEach(label => {
+                label.classList.remove('correct-answer', 'incorrect-answer', 'show-correct');
+            });
+
+            // Ocultar el botón de reinicio
+            document.querySelector('.reset-button').style.display = 'none';
+
+            // Ir al inicio del examen
+            document.querySelector('h1').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+
+</html>
