@@ -204,7 +204,7 @@ const quizData = [
       { q: "I would be ________ to hear from anyone who may be able to help.", o: ["grateful", "happier", "mad", "kind"], a: "a" },
       { q: "I'm sorry to ___________ but you're needed on the phone.", o: ["interrupt", "call", "ask", "speak"], a: "a" },
       { q: "He spoke _________ to them.", o: ["good", "kindly", "soft", "sweet"], a: "b" }
-    ]
+    ] 
   },
   {
     section: "VOCABULARY B1 (Phrasal Verbs / Collocations)",
@@ -229,7 +229,7 @@ const quizData = [
       { q: "I am sure that he will _______ every cent he owes you.", o: ["pay back", "cash", "set off", "sing up"], a: "a" },
       { q: "He needs to win this game to _______ the match.", o: ["stay in", "switch on", "stay behind", "take out"], a: "a" },
       { q: "It was good to _____him again.", o: ["hear from", "pass on", "look out", "hold on"], a: "a" }
-    ]
+    ] 
   },
   {
     section: "VOCABULARY B1+",
@@ -254,7 +254,7 @@ const quizData = [
       { q: "Please ________________________ the doctor is coming.", o: ["after", "tall", "wait a minute", "expensive"], a: "c" },
       { q: "When I was in high school I _______________ go out with my friends.", o: ["used to", "has", "is", "up to"], a: "a" },
       { q: "I'm very tired, I think I'll ______________________.", o: ["three", "go to sleep", "at least", "feel like"], a: "b" }
-    ]
+    ] 
   },
   {
     section: "COMPARATIVE ADJECTIVES",
@@ -266,7 +266,7 @@ const quizData = [
     ]
   },
   {
-    section: "FORM: WITH "TOO" + "TO" – INFINITIVE",
+    section: "FORM: WITH \"TOO\" + \"TO\" – INFINITIVE",
     questions: [
       { q: "He's _______ to move.", o: ["to scared", "too scared"], a: "b" },
       { q: "He's too sick __________.", o: ["to leave the hospital", "too leave the hospital"], a: "a" },
@@ -294,7 +294,7 @@ const quizData = [
     ]
   },
   {
-    section: "CLAUSES. DEFINING, OBJECT, WITH "WHO/THAT"",
+    section: "CLAUSES. DEFINING, OBJECT, WITH \"WHO/THAT\"",
     questions: [
       { q: "I met a woman ___________ can speak six languages.", o: ["who", "that"], a: "a" },
       { q: "What's the name of the man _________ lives next door?", o: ["who", "that"], a: "a" },
@@ -308,7 +308,7 @@ const quizData = [
     questions: [
       { q: "Can I have ___________ butter please?", o: ["a few", "some", "many"], a: "b" },
       { q: "He has ____________ money. He owns two large apartments.", o: ["a lot of", "many", "some"], a: "a" },
-      { q: "Do you want sugar in your tea? "Just ___________ please."", o: ["much", "a little", "a few"], a: "b" },
+      { q: "Do you want sugar in your tea? \"Just ___________ please.\"", o: ["much", "a little", "a few"], a: "b" },
       { q: "I have __________ DVDs.", o: ["a lot of", "much", "a little"], a: "a" },
       { q: "Do you want _________ cosmetics from Avon?", o: ["much", "any", "few"], a: "b" },
       { q: "I'll be ready in ______ minutes.", o: ["some", "a few", "little"], a: "b" },
@@ -357,7 +357,7 @@ const quizData = [
     ]
   },
   {
-    section: ""CAN" TO EXPRESS SURPRISE",
+    section: "\"CAN\" TO EXPRESS SURPRISE",
     readingText: "Read the following sentences and choose an expression of surprise.",
     questions: [
       { q: "I've been on an adventure holiday to Peru.", o: ["I can't believe is raining this time of the year.", "Can you believe that amazing adventure!", "I can't believe that, they broke up a year ago.", "Can you believe it! I did not know about it!"], a: "b" },
@@ -462,13 +462,17 @@ function buildQuiz() {
       const questionId = `q${questionCounter}`;
       correctAnswers[questionId] = qData.a;
       
-      html += `<div class="question-block" id="${questionId}-block">`;
-      html += `<p>${questionCounter}. ${qData.q}</p>`;
-      html += `<div class="options">`;
+      html += `<div class="question-block" id="${questionId}-block">
+`;
+      html += `<p>${questionCounter}. ${qData.q}</p>
+`;
+      html += `<div class="options">
+`;
       
       qData.o.forEach((optionText, optionIndex) => {
         const optionValue = optionChars[optionIndex];
-        html += `<label><input type="radio" name="${questionId}" value="${optionValue}"> <span>${optionText}</span></label>`;
+        html += `<label><input type="radio" name="${questionId}" value="${optionValue}"> <span>${optionText}</span></label>
+`;
       });
 
       html += `</div></div>`;
@@ -572,7 +576,7 @@ function resetExam() {
 
   const allLabels = quizForm.querySelectorAll('label');
   allLabels.forEach(label => {
-    label.classList.remove('correct', 'incorrect');
+    label.classList.remove('correct', 'incorrect', 'show-correct');
   });
 
   resultsContainer.classList.add('hidden');
