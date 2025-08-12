@@ -1545,6 +1545,13 @@
   </div>
 
   <script>
+    // Comunicar resultados al sistema principal
+    function notifyParent(score, total, percentage) {
+      if (window.parent && window.parent.showExamResults) {
+        window.parent.showExamResults('A1', score, total, percentage);
+      }
+    }
+
     const correctAnswers = {
       q1: 'c', q2: 'b', q3: 'd', q4: 'a', q5: 'd', q6: 'c', q7: 'b', q8: 'a', q9: 'a', q10: 'b',
       q11: 'c', q12: 'd', q13: 'b', q14: 'b', q15: 'c', q16: 'd', q17: 'b', q18: 'd', q19: 'a', q20: 'a',

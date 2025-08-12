@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Exámenes de Inglés</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" 
+          href="https://fonts.googleapis.com/css2?display=swap&family=Lexend%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .exam-frame {
+            width: 100%;
+            border: none;
+            min-height: 600px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #666;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style='font-family: Lexend, "Noto Sans", sans-serif;'>
+    
+    <!-- PÁGINA DE INICIO -->
+    <div id="home-page" class="page active">
+        <div class="relative flex size-full min-h-screen flex-col bg-[#f8f9fc] group/design-root overflow-x-hidden">
+            <div class="layout-container flex h-full grow flex-col">
+                <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e6e9f4] px-10 py-3">
+                    <div class="flex items-center gap-4 text-[#0d0f1c]">
+                        <div class="size-4">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-[#0d0f1c] text-lg font-bold leading-tight tracking-[-0.015em]">English Exam System</h2>
+                    </div>
+                </header>
+                <div class="px-40 flex flex-1 justify-center py-5">
+                    <div class="layout-content-container flex flex-col w-[512px] max-w-[512px] py-5 max-w-[960px] flex-1">
+                        <h2 class="text-[#0d0f1c] tracking-light text-[28px] font-bold leading-tight px-4 text-center pb-3 pt-5">Sistema de Exámenes de Inglés</h2>
+                        <p class="text-[#49709c] text-center px-4 pb-6">Evalúa tu nivel de inglés con nuestros exámenes interactivos</p>
+                        <div class="flex px-4 py-3 justify-center">
+                            <button onclick="showPage('selection-page')" 
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#607afb] text-[#f8f9fc] text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#4f6bfa] transition-colors">
+                                <span class="truncate">Comenzar Examen</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE SELECCIÓN -->
+    <div id="selection-page" class="page">
+        <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden">
+            <div class="layout-container flex h-full grow flex-col">
+                <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf4] px-10 py-3">
+                    <div class="flex items-center gap-4 text-[#0d141c]">
+                        <div class="size-4">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_6_319)">
+                                    <path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">Examen Universitario</h2>
+                    </div>
+                    <div class="flex flex-1 justify-end gap-8">
+                        <div class="flex items-center gap-9">
+                            <a class="text-[#0d141c] text-sm font-medium leading-normal cursor-pointer hover:text-[#607afb]" onclick="showPage('home-page')">Inicio</a>
+                            <a class="text-[#0d141c] text-sm font-medium leading-normal cursor-pointer hover:text-[#607afb]" onclick="showPage('results-page')">Resultados</a>
+                        </div>
+                    </div>
+                </header>
+                <div class="px-40 flex flex-1 justify-center py-5">
+                    <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                        <div class="flex flex-wrap justify-between gap-3 p-4">
+                            <div class="flex min-w-72 flex-col gap-3">
+                                <p class="text-[#0d141c] tracking-light text-[32px] font-bold leading-tight">Selecciona tu Examen</p>
+                                <p class="text-[#49709c] text-sm font-normal leading-normal">Elige el nivel que deseas evaluar para comenzar a mejorar tus habilidades en inglés.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+                            <div onclick="loadExam('a1')" class="flex flex-1 gap-3 rounded-lg border border-[#cedae8] bg-slate-50 p-4 flex-col cursor-pointer hover:bg-blue-50 hover:border-blue-300 transition-all">
+                                <div class="text-[#0d141c]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M170.48,115.7A44,44,0,0,0,140,40H72a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8h80a48,48,0,0,0,18.48-92.3ZM80,56h60a28,28,0,0,1,0,56H80Zm72,136H80V128h72a32,32,0,0,1,0,64Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="text-[#0d141c] text-base font-bold leading-tight">Examen A1</h2>
+                                    <p class="text-[#49709c] text-sm font-normal leading-normal">Nivel básico - Vocabulario, gramática y verbos fundamentales.</p>
+                                </div>
+                            </div>
+                            <div onclick="loadExam('a2')" class="flex flex-1 gap-3 rounded-lg border border-[#cedae8] bg-slate-50 p-4 flex-col cursor-pointer hover:bg-blue-50 hover:border-blue-300 transition-all">
+                                <div class="text-[#0d141c]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M224,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h64a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="text-[#0d141c] text-base font-bold leading-tight">Examen A2</h2>
+                                    <p class="text-[#49709c] text-sm font-normal leading-normal">Nivel elemental - Vocabulario ampliado y estructuras más complejas.</p>
+                                </div>
+                            </div>
+                            <div onclick="loadExam('b1')" class="flex flex-1 gap-3 rounded-lg border border-[#cedae8] bg-slate-50 p-4 flex-col cursor-pointer hover:bg-blue-50 hover:border-blue-300 transition-all">
+                                <div class="text-[#0d141c]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M201.89,62.66A103.43,103.43,0,0,0,128.79,32H128A104,104,0,0,0,24,136v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V152a24,24,0,0,0-24-24H40.36A88,88,0,0,1,128,48h.67a87.71,87.71,0,0,1,87,80H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h16a24,24,0,0,0,24-24V136A103.41,103.41,0,0,0,201.89,62.66ZM64,144a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V144Zm152,48a8,8,0,0,1-8,8H192a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h24Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="text-[#0d141c] text-base font-bold leading-tight">Examen B1</h2>
+                                    <p class="text-[#49709c] text-sm font-normal leading-normal">Nivel intermedio - Comprensión de textos y estructuras avanzadas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+ <!-- PÁGINA DE EXAMEN -->
+    <div id="exam-page" class="page">
+        <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden">
+            <div class="layout-container flex h-full grow flex-col">
+                <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf4] px-10 py-3">
+                    <div class="flex items-center gap-4 text-[#0d141c]">
+                        <h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]" id="exam-title">Examen en Progreso</h2>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="showPage('selection-page')" 
+                                class="text-[#0d141c] text-sm font-medium leading-normal hover:text-[#607afb] cursor-pointer">
+                            ← Volver a Selección
+                        </button>
+                    </div>
+                </header>
+                <div class="flex flex-1 justify-center py-5">
+                    <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                        <div id="exam-loading" class="loading">
+                            <p>Cargando examen...</p>
+                        </div>
+                        <div id="exam-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE RESULTADOS -->
+    <div id="results-page" class="page">
+        <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden">
+            <div class="layout-container flex h-full grow flex-col">
+                <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf4] px-10 py-3">
+                    <div class="flex items-center gap-4 text-[#0d141c]">
+                        <h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">Resultados de Exámenes</h2>
+                    </div>
+                    <div class="flex flex-1 justify-end gap-8">
+                        <div class="flex items-center gap-9">
+                            <a class="text-[#0d141c] text-sm font-medium leading-normal cursor-pointer hover:text-[#607afb]" onclick="showPage('home-page')">Inicio</a>
+                            <a class="text-[#0d141c] text-sm font-medium leading-normal cursor-pointer hover:text-[#607afb]" onclick="showPage('selection-page')">Exámenes</a>
+                        </div>
+                    </div>
+                </header>
+                <div class="gap-1 px-6 flex flex-1 justify-center py-5">
+                    <div class="layout-content-container flex flex-col max-w-[920px] flex-1">
+                        <div class="flex flex-wrap justify-between gap-3 p-4">
+                            <div class="flex min-w-72 flex-col gap-3">
+                                <p class="text-[#0d141c] tracking-light text-[32px] font-bold leading-tight">Historial de Resultados</p>
+                                <p class="text-[#49709c] text-sm font-normal leading-normal">Revisa tu progreso y resultados de exámenes anteriores.</p>
+                            </div>
+                        </div>
+                        <div id="results-content" class="p-4">
+                            <div class="text-center py-8">
+                                <p class="text-[#49709c] text-lg">No hay resultados disponibles aún.</p>
+                                <p class="text-[#49709c] text-sm mt-2">Completa un examen para ver tus resultados aquí.</p>
+                                <button onclick="showPage('selection-page')" 
+                                        class="mt-4 px-6 py-2 bg-[#607afb] text-white rounded-lg hover:bg-[#4f6bfa] transition-colors">
+                                    Realizar Examen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layout-content-container flex flex-col w-[360px]">
+                        <h3 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Progreso General</h3>
+                        <div class="flex flex-col gap-3 p-4">
+                            <div class="flex gap-6 justify-between">
+                                <p class="text-[#0d141c] text-base font-medium leading-normal">Progreso total</p>
+                            </div>
+                            <div class="rounded bg-[#cedae8]">
+                                <div class="h-2 rounded bg-[#0d78f2]" id="overall-progress" style="width: 0%;"></div>
+                            </div>
+                            <p class="text-[#49709c] text-sm font-normal leading-normal" id="progress-text">0% completado</p>
+                        </div>
+                        <div class="flex flex-wrap gap-4 p-4">
+                            <div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-6 border border-[#cedae8]">
+                                <p class="text-[#0d141c] text-base font-medium leading-normal">Exámenes completados</p>
+                                <p class="text-[#0d141c] tracking-light text-2xl font-bold leading-tight" id="completed-count">0</p>
+                            </div>
+                            <div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-6 border border-[#cedae8]">
+                                <p class="text-[#0d141c] text-base font-medium leading-normal">Puntuación media</p>
+                                <p class="text-[#0d141c] tracking-light text-2xl font-bold leading-tight" id="average-score">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global de la aplicación
+        let currentPage = 'home-page';
+        let examResults = JSON.parse(localStorage.getItem('examResults') || '[]');
+
+        // Función para mostrar páginas
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                targetPage.classList.add('fade-in');
+                currentPage = pageId;
+                
+                // Actualizar contenido específico de la página
+                if (pageId === 'results-page') {
+                    updateResultsPage();
+                }
+            }
+        }
+
+        // Función para cargar examen
+        function loadExam(examType) {
+            // Actualizar título
+            const titles = {
+                'a1': 'Examen A1 - Nivel Básico',
+                'a2': 'Examen A2 - Nivel Elemental', 
+                'b1': 'Examen B1 - Nivel Intermedio'
+            };
+            document.getElementById('exam-title').textContent = titles[examType] || 'Examen';
+            
+            // Abrir el examen en una nueva ventana/pestaña
+            const examUrls = {
+                'a1': 'exams/a1.html',
+                'a2': 'exams/a2.html',
+                'b1': 'exams/b1.html'
+            };
+            
+            if (examUrls[examType]) {
+                window.open(examUrls[examType], '_blank');
+            } else {
+                alert('Examen no encontrado');
+            }
+        }
+
+        // Función para recibir resultados del examen (llamada desde los exámenes)
+        function showExamResults(examType, score, total, percentage) {
+            const result = {
+                examType: examType,
+                score: score,
+                total: total,
+                percentage: percentage,
+                date: new Date().toLocaleDateString('es-ES'),
+                timestamp: Date.now()
+            };
+            
+            // Guardar resultado
+            examResults.push(result);
+            localStorage.setItem('examResults', JSON.stringify(examResults));
+            
+            // Mostrar mensaje de éxito
+            setTimeout(() => {
+                if (confirm(`¡Examen completado!\n\nResultado: ${score}/${total} (${percentage}%)\n\n¿Deseas ver todos tus resultados?`)) {
+                    showPage('results-page');
+                }
+            }, 2000);
+        }
+
+        // Función para actualizar la página de resultados
+        function updateResultsPage() {
+            const resultsContent = document.getElementById('results-content');
+            const completedCount = document.getElementById('completed-count');
+            const averageScore = document.getElementById('average-score');
+            const overallProgress = document.getElementById('overall-progress');
+            const progressText = document.getElementById('progress-text');
+            
+            if (examResults.length === 0) {
+                resultsContent.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-[#49709c] text-lg">No hay resultados disponibles aún.</p>
+                        <p class="text-[#49709c] text-sm mt-2">Completa un examen para ver tus resultados aquí.</p>
+                        <button onclick="showPage('selection-page')" 
+                                class="mt-4 px-6 py-2 bg-[#607afb] text-white rounded-lg hover:bg-[#4f6bfa] transition-colors">
+                            Realizar Examen
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Calcular estadísticas
+            const totalExams = examResults.length;
+            const averagePercentage = Math.round(examResults.reduce((sum, result) => sum + result.percentage, 0) / totalExams);
+            const progressPercentage = Math.min((totalExams / 3) * 100, 100); // Máximo 3 exámenes diferentes
+            
+            // Actualizar estadísticas
+            completedCount.textContent = totalExams;
+            averageScore.textContent = averagePercentage + '%';
+            overallProgress.style.width = progressPercentage + '%';
+            progressText.textContent = Math.round(progressPercentage) + '% completado';
+            
+            // Generar lista de resultados
+            const resultsHTML = examResults
+                .sort((a, b) => b.timestamp - a.timestamp) // Más recientes primero
+                .map(result => `
+                    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between rounded-lg border border-[#cedae8] mb-3">
+                        <div class="flex flex-col justify-center">
+                            <p class="text-[#0d141c] text-base font-medium leading-normal line-clamp-1">Examen ${result.examType.toUpperCase()}</p>
+                            <p class="text-[#49709c] text-sm font-normal leading-normal line-clamp-2">${result.date}</p>
+                        </div>
+                        <div class="shrink-0">
+                            <p class="text-[#0d141c] text-base font-normal leading-normal">${result.percentage}%</p>
+                            <p class="text-[#49709c] text-xs">${result.score}/${result.total}</p>
+                        </div>
+                    </div>
+                `).join('');
+            
+            resultsContent.innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Historial de Exámenes</h3>
+                    ${resultsHTML}
+                </div>
+                <div class="text-center">
+                    <button onclick="showPage('selection-page')" 
+                            class="px-6 py-2 bg-[#607afb] text-white rounded-lg hover:bg-[#4f6bfa] transition-colors">
+                        Realizar Otro Examen
+                    </button>
+                </div>
+            `;
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar resultados guardados
+            updateResultsPage();
+            
+            // Mostrar página inicial
+            showPage('home-page');
+        });
+
+        // Actualizar resultados cuando se enfoca la ventana (regreso de examen)
+        window.addEventListener('focus', function() {
+            // Recargar resultados por si se completó un examen
+            examResults = JSON.parse(localStorage.getItem('examResults') || '[]');
+            if (currentPage === 'results-page') {
+                updateResultsPage();
+            }
+        });
+
+        // Función global para que los exámenes puedan comunicarse
+        window.showExamResults = showExamResults;
+    </script>
+</body>
+</html>
